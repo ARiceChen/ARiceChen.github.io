@@ -594,44 +594,37 @@
       </section>
 
       <section class="service-section" id="service" aria-labelledby="service-title">
-        <div class="container">
-          <div class="section-title service-title-block">
-            <p class="overline">Academic Contribution</p>
+        <div class="container service-layout">
+          <div class="section-title service-heading">
+            <p class="overline">Reviewer</p>
             <h2 id="service-title">Academic Service</h2>
           </div>
-          <div class="service-shell">
-            <div class="service-role-card">
-              <span>Role</span>
-              <strong>Reviewer</strong>
-              <i aria-hidden="true"></i>
-            </div>
-            <ol class="service-list">
-              <li>
-                <span class="service-index">01</span>
-                <span class="service-journal">IEEE Transactions on Image Processing (TIP)</span>
-              </li>
-              <li>
-                <span class="service-index">02</span>
-                <span class="service-journal">IEEE Transactions on Wireless Communications (TWC)</span>
-              </li>
-              <li>
-                <span class="service-index">03</span>
-                <span class="service-journal">Pattern Recognition (PR)</span>
-              </li>
-              <li>
-                <span class="service-index">04</span>
-                <span class="service-journal">Knowledge-Based Systems (KBS)</span>
-              </li>
-              <li>
-                <span class="service-index">05</span>
-                <span class="service-journal">IEEE Transactions on Instrumentation and Measurement (TIM)</span>
-              </li>
-              <li>
-                <span class="service-index">06</span>
-                <span class="service-journal">ACM Transactions on Multimedia Computing, Communications, and Applications (TOMM)</span>
-              </li>
-            </ol>
-          </div>
+          <ul class="service-journals" role="list">
+            <li>
+              <span class="journal-initials">TIP</span>
+              <span>IEEE Transactions on Image Processing</span>
+            </li>
+            <li>
+              <span class="journal-initials">TWC</span>
+              <span>IEEE Transactions on Wireless Communications</span>
+            </li>
+            <li>
+              <span class="journal-initials">PR</span>
+              <span>Pattern Recognition</span>
+            </li>
+            <li>
+              <span class="journal-initials">KBS</span>
+              <span>Knowledge-Based Systems</span>
+            </li>
+            <li>
+              <span class="journal-initials">TIM</span>
+              <span>IEEE Transactions on Instrumentation and Measurement</span>
+            </li>
+            <li>
+              <span class="journal-initials">TOMM</span>
+              <span>ACM Transactions on Multimedia Computing, Communications, and Applications</span>
+            </li>
+          </ul>
         </div>
       </section>
     </main>
@@ -639,6 +632,7 @@
     <footer>
       <div class="container footer-inner">
         <span>© 2026 Kemi Chen</span>
+        <a class="back-to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
 
@@ -687,21 +681,27 @@
         const sections = links
           .map((link) => document.querySelector(link.getAttribute("href")))
           .filter(Boolean);
-        if ("IntersectionObserver" in window && sections.length) {
-          const observer = new IntersectionObserver((entries) => {
-            const visible = entries
-              .filter((entry) => entry.isIntersecting)
-              .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-            if (!visible) return;
-            links.forEach((link) => {
-              const active = link.getAttribute("href") === "#" + visible.target.id;
-              link.classList.toggle("is-active", active);
-              if (active) link.setAttribute("aria-current", "location");
-              else link.removeAttribute("aria-current");
-            });
-          }, { rootMargin: "-20% 0px -65%", threshold: [0, 0.25, 0.6] });
-          sections.forEach((section) => observer.observe(section));
-        }
+        let current;
+        const updateNavigation = () => {
+          // A short final section cannot always scroll to the top of the viewport.
+          const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+          const threshold = Math.max(90, innerHeight * 0.25);
+          const section = atEnd
+            ? sections[sections.length - 1]
+            : sections.filter((item) => item.getBoundingClientRect().top <= threshold).pop() || sections[0];
+          if (!section || section === current) return;
+          current = section;
+          links.forEach((link) => {
+            const active = link.hash === "#" + section.id;
+            link.classList.toggle("is-active", active);
+            if (active) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        };
+        window.addEventListener("scroll", updateNavigation, { passive: true });
+        window.addEventListener("resize", updateNavigation);
+        window.addEventListener("load", updateNavigation);
+        updateNavigation();
       })();
     </script>
   </body>

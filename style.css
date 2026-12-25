@@ -1352,3 +1352,144 @@ body,
   letter-spacing: 0.05em;
   text-transform: none;
 }
+
+
+/* Academic Homepage Manager: academic service v2 */
+.service-section {
+  padding: clamp(36px, 5vw, 56px) 0;
+  border-top: 1px solid var(--line);
+  background: #fcfcfb;
+}
+
+.service-layout {
+  overflow-wrap: anywhere;
+}
+
+.service-heading .overline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.service-heading h2 {
+  text-wrap: balance;
+}
+
+.service-heading .overline::before {
+  width: 20px;
+  height: 2px;
+  flex: none;
+  background: var(--red);
+  content: "";
+}
+
+.service-journals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service-journals li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+  color: #3a485a;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.journal-initials {
+  color: var(--blue);
+  font: bold 17px/1.3 var(--serif);
+  letter-spacing: 0.015em;
+}
+
+.service-journals li:only-child {
+  grid-column: 1 / -1;
+}
+
+.journal-symbol {
+  width: 18px;
+  height: 2px;
+  align-self: start;
+  margin-top: 0.7em;
+  background: #8ba1b9;
+}
+
+.publications-section .publication-group:last-child {
+  margin-bottom: 0;
+}
+
+.footer-inner {
+  align-items: center;
+}
+
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin: -9px 0 -9px auto;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-to-top span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.back-to-top:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .service-journals {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .service-journals li {
+    grid-template-columns: 3.75rem minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 0;
+    font-size: 14px;
+  }
+
+  .journal-initials {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 700px) {
+  .header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+    padding: 8px 0;
+  }
+
+  .header-inner nav {
+    min-width: max-content;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .header-inner .interaction-stat,
+  .header-inner .like-button {
+    gap: 4px;
+    padding: 5px;
+  }
+}
