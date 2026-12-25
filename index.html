@@ -18,7 +18,7 @@
     <meta name="twitter:description" content="Academic homepage of Kemi Chen, a Ph.D. student at Fuzhou University researching semantic communication, tactile perception, video enhancement, and signal processing." />
     <meta name="twitter:image" content="https://aricechen.github.io/profile-photo-1787762318124.jpg" />
     <title>Kemi Chen | Fuzhou University</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=755c43787dd7" />
 
     <style id="homepage-manager-typography">
       nav a { font-size: 12.5px; }
@@ -596,10 +596,12 @@
       <section class="service-section" id="service" aria-labelledby="service-title">
         <div class="container service-layout">
           <div class="section-title service-heading">
-            <p class="overline">Reviewer</p>
             <h2 id="service-title">Academic Service</h2>
           </div>
-          <ul class="service-journals" role="list">
+          <div class="group-heading">
+            <h3 class="overline" id="service-role">Reviewer</h3>
+          </div>
+          <ul class="service-journals" role="list" aria-labelledby="service-role">
             <li>
               <span class="journal-initials">TIP</span>
               <span>IEEE Transactions on Image Processing</span>
